@@ -1,0 +1,493 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --blue:#2563eb;
+    --cyan:#38bdf8;
+    --dark:#0f172a;
+    --muted:#64748b;
+    --paper:#ffffff;
+    --soft:#eef5fb;
+    --line:#dbe4ef;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:radial-gradient(circle at top,#f8fbff 0%,#eef5fb 44%,#e8f1fa 100%);
+    color:var(--dark);
+    padding:clamp(12px,2.2vw,35px);
+}
+
+.sim-wrapper{
+    width:min(96vw,1600px);
+    margin:auto;
+}
+
+.hero{
+    text-align:center;
+    margin-bottom:clamp(16px,2vw,30px);
+}
+
+.hero h1{
+    font-size:clamp(32px,4vw,48px);
+    margin-bottom:10px;
+    letter-spacing:-.03em;
+}
+
+.hero p{
+    font-size:clamp(16px,1.6vw,20px);
+    color:var(--muted);
+}
+
+.sim-grid{
+    display:grid;
+    grid-template-columns:minmax(240px,280px) minmax(520px,1fr) minmax(260px,320px);
+    gap:22px;
+    align-items:stretch;
+}
+
+.card{
+    background:rgba(255,255,255,.92);
+    border-radius:24px;
+    padding:22px;
+    box-shadow:0 20px 50px rgba(15,23,42,.10);
+    border:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+}
+
+.card h2{
+    margin-bottom:18px;
+}
+
+.control{
+    margin-bottom:22px;
+}
+
+.control-row{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    font-weight:700;
+}
+
+input[type="range"]{
+    width:100%;
+    accent-color:var(--blue);
+}
+
+.main-btn,
+.secondary-btn{
+    width:100%;
+    padding:14px;
+    border:0;
+    border-radius:16px;
+    font-weight:900;
+    cursor:pointer;
+    transition:transform .25s ease, filter .25s ease, background .25s ease;
+}
+
+.main-btn{
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:white;
+}
+
+.secondary-btn{
+    margin-top:12px;
+    background:#e0f2fe;
+    color:#075985;
+}
+
+.main-btn:hover,
+.secondary-btn:hover{
+    transform:translateY(-1px);
+    filter:brightness(1.04);
+}
+
+.secondary-btn:disabled{
+    opacity:.7;
+    cursor:wait;
+    transform:none;
+}
+
+.stage-card{
+    position:relative;
+    padding:14px;
+}
+
+.mode-pill{
+    position:absolute;
+    top:22px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:20;
+    background:linear-gradient(135deg,var(--blue),var(--cyan));
+    color:white;
+    padding:10px 36px;
+    border-radius:999px;
+    font-weight:900;
+    box-shadow:0 14px 30px rgba(37,99,235,.25);
+}
+
+.circuit-shell{
+    position:relative;
+    width:100%;
+    aspect-ratio:2 / 1;
+    overflow:hidden;
+    border-radius:22px;
+    background:#0f172a;
+    isolation:isolate;
+}
+
+.circuit-image{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:0;
+    transition:opacity .7s ease;
+    z-index:1;
+}
+
+.circuit-image.active{
+    opacity:1;
+}
+
+#circuitCanvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:5;
+}
+
+#overlayLayer{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    z-index:10;
+}
+
+.overlay-label,
+.voltage-label,
+.quantity-label{
+    position:absolute;
+    transform:translate(-50%,-50%);
+    border-radius:14px;
+    font-weight:900;
+    box-shadow:0 6px 18px rgba(0,0,0,.20);
+    transition:left .35s ease, top .35s ease, opacity .35s ease, transform .35s ease;
+    backdrop-filter:blur(10px);
+}
+
+.overlay-label{
+    min-width:90px;
+    text-align:center;
+    padding:8px 14px;
+    background:rgba(255,255,255,.78);
+    border:1px solid rgba(255,255,255,.65);
+}
+
+.overlay-title{
+    font-size:14px;
+    font-weight:700;
+    color:var(--muted);
+}
+
+.overlay-value{
+    margin-top:4px;
+    font-size:22px;
+    color:var(--blue);
+}
+
+.voltage-label{
+    background:rgba(15,23,42,.72);
+    color:#e0f2fe;
+    padding:8px 14px;
+    border:1px solid rgba(255,255,255,.25);
+    font-size:18px;
+}
+
+.quantity-label{
+    background:rgba(255,255,255,.80);
+    color:#0f172a;
+    padding:8px 14px;
+    border:1px solid rgba(255,255,255,.65);
+    font-size:17px;
+}
+
+.circuit-hint{
+    margin-top:14px;
+    padding:14px 18px;
+    border-radius:18px;
+    background:#eff6ff;
+    color:#1e3a8a;
+    font-weight:800;
+    line-height:1.45;
+    text-align:center;
+}
+
+.physics-rule{
+    margin-top:12px;
+    padding:16px;
+    border-radius:18px;
+    background:#f8fafc;
+    border:2px solid #cbd5e1;
+    text-align:center;
+    font-size:22px;
+    font-weight:900;
+    color:#0f172a;
+    transition:.35s;
+}
+
+.physics-rule.active{
+    background:#dcfce7;
+    border-color:#22c55e;
+    color:#166534;
+    transform:scale(1.02);
+}
+
+.results{
+    display:grid;
+    gap:10px;
+    flex:1;
+}
+
+.results div{
+    display:flex;
+    justify-content:space-between;
+    gap:14px;
+    border-bottom:1px solid #e2e8f0;
+    padding:8px 0;
+}
+
+.results strong{
+    color:var(--blue);
+    white-space:nowrap;
+}
+
+.results strong.value-pop{
+    animation:valuePop .25s ease;
+    display:inline-block;
+}
+
+@keyframes valuePop{
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.12); }
+    100%{ transform:scale(1); }
+}
+
+.note{
+    margin-top:16px;
+    background:#eff6ff;
+    color:#1e3a8a;
+    padding:14px;
+    border-radius:16px;
+    font-weight:700;
+}
+
+.formula-card{
+    margin-top:22px;
+}
+
+.formula-card code{
+    display:block;
+    background:#0f172a;
+    color:#e0f2fe;
+    padding:14px;
+    border-radius:14px;
+    margin-top:10px;
+    white-space:normal;
+    font-size:17px;
+    line-height:1.5;
+}
+
+.formula-card code strong{
+    color:var(--cyan);
+}
+
+@media(max-width:1200px){
+    .sim-grid{
+        grid-template-columns:260px 1fr;
+    }
+    .results-card{
+        grid-column:1 / -1;
+    }
+}
+
+@media(max-width:850px){
+    .sim-grid{
+        grid-template-columns:1fr;
+    }
+    .stage-card{
+        order:2;
+    }
+    .controls-card{
+        order:1;
+    }
+    .results-card{
+        order:3;
+    }
+}
+
+
+/* ==========================
+   AUTO-LAYOUT DESKTOP FIT
+   Versione 3.1: entra meglio in una singola finestra desktop
+========================== */
+@media (min-width:1201px){
+    body{
+        padding:10px 18px;
+        min-height:100vh;
+        overflow-x:hidden;
+    }
+
+    .sim-wrapper{
+        width:min(98vw,1400px);
+    }
+
+    .hero{
+        margin-bottom:10px;
+    }
+
+    .hero h1{
+        font-size:clamp(30px,3vw,40px);
+        margin-bottom:4px;
+    }
+
+    .hero p{
+        font-size:16px;
+    }
+
+    .sim-grid{
+        grid-template-columns:minmax(210px,230px) minmax(560px,1fr) minmax(230px,260px);
+        gap:14px;
+    }
+
+    .card{
+        border-radius:20px;
+        padding:16px;
+    }
+
+    .card h2{
+        margin-bottom:12px;
+        font-size:21px;
+    }
+
+    .stage-card{
+        padding:10px;
+    }
+
+    .mode-pill{
+        top:18px;
+        padding:8px 30px;
+        font-size:14px;
+    }
+
+    .control{
+        margin-bottom:16px;
+    }
+
+    .control-row{
+        margin-bottom:6px;
+        font-size:14px;
+    }
+
+    .main-btn,
+    .secondary-btn{
+        padding:12px;
+        border-radius:14px;
+        font-size:13px;
+    }
+
+    .secondary-btn{
+        margin-top:10px;
+    }
+
+    .circuit-shell{
+        border-radius:18px;
+    }
+
+    .overlay-label{
+        min-width:76px;
+        padding:7px 10px;
+    }
+
+    .overlay-title{
+        font-size:12px;
+    }
+
+    .overlay-value{
+        font-size:19px;
+    }
+
+    .voltage-label,
+    .quantity-label{
+        padding:7px 11px;
+        font-size:15px;
+        border-radius:12px;
+    }
+
+    .circuit-hint{
+        margin-top:8px;
+        padding:10px 14px;
+        border-radius:14px;
+        font-size:14px;
+    }
+
+    .physics-rule{
+        margin-top:8px;
+        padding:11px;
+        border-radius:14px;
+        font-size:18px;
+    }
+
+    .results{
+        gap:4px;
+    }
+
+    .results div{
+        padding:6px 0;
+        font-size:14px;
+    }
+
+    .note{
+        margin-top:10px;
+        padding:10px;
+        border-radius:14px;
+        font-size:13px;
+    }
+
+    .formula-card{
+        margin-top:12px;
+        padding:14px 18px;
+    }
+
+    .formula-card h2{
+        margin-bottom:8px;
+    }
+
+    .formula-card code{
+        padding:9px 11px;
+        margin-top:6px;
+        border-radius:12px;
+        font-size:14px;
+        line-height:1.35;
+    }
+}
+
+@media (min-width:1201px) and (max-height:820px){
+    .hero h1{font-size:34px;}
+    .hero p{font-size:15px;}
+    .card{padding:14px;}
+    .stage-card{padding:9px;}
+    .circuit-hint{padding:8px 12px;font-size:13px;}
+    .physics-rule{padding:9px;font-size:17px;}
+    .formula-card{margin-top:10px;}
+    .formula-card code{font-size:13px;padding:8px 10px;}
+}
